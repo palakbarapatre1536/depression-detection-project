@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Depression Detection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 50%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .red {
+        color: red;
+        }
+
+        .green {
+        color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Depression Detection System</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Gender Dropdown -->
+        <select name="feature1" required>
+            <option value="">Select Gender</option>
+            <option value="0">Female</option>
+            <option value="1">Male</option>
+        </select>
+
+        <input type="number" name="feature2" placeholder="Age" required>
+
+        <select name="feature3" required>
+         <option value="">Select City</option>
+         <option value="32">Mumbai</option>
+        <option value="8">Delhi</option>
+        <option value="39">Pune</option>
+        <option value="3">Bangalore</option>
+        <option value="6">Chennai</option>
+        <option value="14">Hyderabad</option>
+        <option value="21">Kolkata</option>
+        <option value="16">Jaipur</option>
+        <option value="38">Patna</option>
+        <option value="51">Visakhapatnam</option>
+        </select>
+
+<select name="feature4" required>
+    <option value="">Select Profession</option>
+    <option value="0">Architect</option>
+    <option value="1">Chef</option>
+    <option value="2">Civil Engineer</option>
+    <option value="3">Content Writer</option>
+    <option value="4">Digital Marketer</option>
+    <option value="5">Doctor</option>
+    <option value="6">Educational Consultant</option>
+    <option value="7">Entrepreneur</option>
+    <option value="8">Lawyer</option>
+    <option value="9">Manager</option>
+    <option value="10">Pharmacist</option>
+    <option value="11">Student</option>
+    <option value="12">Teacher</option>
+    <option value="13">UX/UI Designer</option>
+</select>
+
+<select name="feature5" required>
+    <option value="">Select Academic Pressure</option>
+    <option value="1">1 - Very Low</option>
+    <option value="2">2 - Low</option>
+    <option value="3">3 - Moderate</option>
+    <option value="4">4 - High</option>
+    <option value="5">5 - Very High</option>
+</select>        
+
+<select name="feature6" required>
+    <option value="">Select Work Pressure</option>
+    <option value="1">1 - Very Low</option>
+    <option value="2">2 - Low</option>
+    <option value="3">3 - Moderate</option>
+    <option value="4">4 - High</option>
+    <option value="5">5 - Very High</option>
+</select>
+
+        <input type="number" step="0.01" name="feature7" placeholder="CGPA" required>
+
+        <select name="feature8" required>
+    <option value="">Select Study Satisfaction</option>
+    <option value="1">1 - Very Dissatisfied</option>
+    <option value="2">2 - Dissatisfied</option>
+    <option value="3">3 - Neutral</option>
+    <option value="4">4 - Satisfied</option>
+    <option value="5">5 - Very Satisfied</option>
+</select>
+
+<select name="feature9" required>
+    <option value="">Select Job Satisfaction</option>
+    <option value="1">1 - Very Dissatisfied</option>
+    <option value="2">2 - Dissatisfied</option>
+    <option value="3">3 - Neutral</option>
+    <option value="4">4 - Satisfied</option>
+    <option value="5">5 - Very Satisfied</option>
+</select>
+
+        <input type="number" name="feature10" placeholder="Sleep Duration (Hours)" required>
+
+<select name="feature11" required>
+    <option value="">Select Dietary Habits</option>
+    <option value="0">Healthy</option>
+    <option value="1">Moderate</option>
+    <option value="2">Others</option>
+    <option value="3">Unhealthy</option>
+</select>
+
+<select name="feature12" required>
+    <option value="">Select Degree</option>
+    <option value="0">B.Arch</option>
+    <option value="1">B.Com</option>
+    <option value="2">B.Ed</option>
+    <option value="3">B.Pharm</option>
+    <option value="4">B.Tech</option>
+    <option value="5">BA</option>
+    <option value="6">BBA</option>
+    <option value="7">BCA</option>
+    <option value="8">BE</option>
+    <option value="9">BHM</option>
+    <option value="10">BSc</option>
+    <option value="11">Class 12</option>
+    <option value="12">LLB</option>
+    <option value="13">LLM</option>
+    <option value="14">M.Com</option>
+    <option value="15">M.Ed</option>
+    <option value="16">M.Pharm</option>
+    <option value="17">M.Tech</option>
+    <option value="18">MA</option>
+    <option value="19">MBA</option>
+    <option value="20">MBBS</option>
+    <option value="21">MCA</option>
+    <option value="22">MD</option>
+    <option value="23">ME</option>
+    <option value="24">MHM</option>
+    <option value="25">MSc</option>
+    <option value="26">Others</option>
+    <option value="27">PhD</option>
+</select>
+
+        <!-- Suicidal Thoughts Dropdown -->
+        <select name="feature13" required>
+            <option value="">Suicidal Thoughts?</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <input type="number" name="feature14" placeholder="Work/Study Hours" required>
+
+
+        <select name="feature15" required>
+    <option value="">Select Financial Stress</option>
+    <option value="1">1 - Very Low</option>
+    <option value="2">2 - Low</option>
+    <option value="3">3 - Moderate</option>
+    <option value="4">4 - High</option>
+    <option value="5">5 - Very High</option>
+</select>
+
+        <!-- Family History Dropdown -->
+        <select name="feature16" required>
+            <option value="">Family History of Mental Illness?</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="result {{ color }}">
+         {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
